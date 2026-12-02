@@ -1,0 +1,14 @@
+seed: 42
+pretrained: true
+image_size: 224
+batch_size: 8
+num_workers: 0
+max_epochs: 30
+learning_rate: 0.0001
+train_csv: data/longitudinal/train_pairs.csv
+val_csv: data/longitudinal/val_pairs.csv
+data_root: .
+checkpoint_dir: outputs/temporal_checkpoints
+event_dir: outputs/temporal_logs
+accelerator: auto
+precision: 16-mixed
