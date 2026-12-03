@@ -79,6 +79,8 @@ Monitor training with:
 tensorboard --logdir outputs/logs
 ```
 
+For the local APTOS 2019 GPU run, see [docs/APTOS2019_LOCAL_RUN.md](docs/APTOS2019_LOCAL_RUN.md). It covers the dataset CSV preparation, GPU-only config, resume option, and localhost upload page.
+
 ## 4. Evaluate a grading checkpoint
 
 Use the checkpoint produced by training:
@@ -147,6 +149,6 @@ These check architecture output shapes and selected utilities; they are not a su
 
 ## Implementation status and limitations
 
-The source code for the grading, segmentation and temporal model components, data loaders, Lightning modules, command-line training/evaluation paths, metrics, uncertainty utilities, inference helpers and setup scripts is included. No retinal dataset or trained checkpoint is included. No model training on your data, GPU run, clinical validation, accuracy result or edge benchmark is claimed by this repository.
+The source code for the grading, segmentation and temporal model components, data loaders, Lightning modules, command-line training/evaluation paths, metrics, uncertainty utilities, inference helpers and setup scripts is included. The APTOS 2019 grading workflow was run locally on an NVIDIA RTX 4050 Laptop GPU. The final recorded validation accuracy was 73.6% (13 epochs); this is a validation result, not an independent test result or clinical validation. No retinal dataset or trained checkpoint is included. Five local prediction-page captures are in [examples/prediction_screenshots](examples/prediction_screenshots).
 
 See [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md) for the current implementation boundaries and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for attribution and data-use notes.

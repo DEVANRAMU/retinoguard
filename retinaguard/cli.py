@@ -70,7 +70,8 @@ def train_grading(args):
         logger=logger, callbacks=callbacks, default_root_dir="outputs",
         log_every_n_steps=10,
     )
-    trainer.fit(model, dm)
+    resume_checkpoint = getattr(args, "resume_from", None) or cfg.get("resume_from_checkpoint")
+    trainer.fit(model, dm, ckpt_path=resume_checkpoint or None)
     print("Training finished. Best checkpoint:", callbacks[0].best_model_path)
 
 
@@ -237,6 +238,7 @@ def main():
     check.set_defaults(func=check_env)
     train = sub.add_parser("train-grading")
     train.add_argument("--config", default="configs/default.yaml")
+    train.add_argument("--resume-from", default=None, help="Resume training state from a Lightning checkpoint")
     train.set_defaults(func=train_grading)
     evaluate = sub.add_parser("evaluate-grading")
     evaluate.add_argument("--config", default="configs/default.yaml")
